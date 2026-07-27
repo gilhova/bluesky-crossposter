@@ -16,8 +16,8 @@ services:
       # See defaults in settings.py
       INPUT_SOURCE:
       TWITTER_CROSSPOSTING: ${TWITTER_CROSSPOSTING:-true}
-      MASTODON_CROSSPOSTING: ${MASTODON_CROSSPOSTING:-true}
-      BLUESKY_CROSSPOSTING: ${MASTODON_CROSSPOSTING:-false}
+      MASTODON_CROSSPOSTING: ${MASTODON_CROSSPOSTING:-false}
+      BLUESKY_CROSSPOSTING: ${MASTODON_CROSSPOSTING:-true}
       MASTODON_MENTIONS:
       MENTIONS:
       POST_DEFAULT:
@@ -35,7 +35,7 @@ services:
       ALLOW_REPLY:
       PRIVACY:
       # job interval, defaults to 1 hour(the max lag between bluesky and twitter/mastodon)
-      RUN_INTERVAL: ${RUN_INTERVAL:-3600}
+      RUN_INTERVAL: ${RUN_INTERVAL:-10}
     volumes:
       - ./dbhost:/db
       - ./backup:/backup
