@@ -1,9 +1,10 @@
 import arrow, fnmatch, re
 from main.functions import logger
-from settings.auth import BSKY_HANDLE
+from settings.auth import BSKY_HANDLE, BSKY_PDS
 from settings.paths import *
 from settings import settings
 from main.connections import bsky_connect
+from main.pds import blob_url
 from main.post import Post
 from main.db import database
 # Getting posts from bluesky
@@ -301,7 +302,7 @@ def get_video_data(post_data):
     else:
         blob_cid = post_data["post"]["record"]["embed"]["media"]["video"].ref.link
         alt = post_data["post"]["record"]["embed"]["media"]["alt"]
-    url = "https://bsky.social/xrpc/com.atproto.sync.getBlob?did=%s&cid=%s" % (did, blob_cid)
+    url = blob_url(did, blob_cid, BSKY_PDS)
     # Setting alt to empty string if it is noneType
     if not alt:
         alt = ""

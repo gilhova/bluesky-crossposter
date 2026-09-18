@@ -6,6 +6,7 @@ services:
     environment:
       BSKY_HANDLE:
       BSKY_PASSWORD:
+      BSKY_PDS:
       MASTODON_HANDLE:
       MASTODON_INSTANCE:
       MASTODON_TOKEN:
